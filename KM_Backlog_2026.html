@@ -58,6 +58,7 @@ header p{font-size:12px;color:#8b949e;margin-top:4px}
 .prod-dpqt>.row{border-left-color:#388bfd}
 .prod-rchkm>.row{border-left-color:#3fb950}
 .prod-mari>.row{border-left-color:#8957e5}
+.prod-kmp>.row{border-left-color:#2cb7c0}
 
 /* Search highlight */
 .match>.row{background:#271d00!important;outline:1px solid #e3b341}
@@ -85,10 +86,10 @@ const DEPTH_TYPE = ['ppu','theme','epic','feature','story'];
 const TYPE_LABEL = {ppu:'PPU',theme:'Theme',epic:'Epic',feature:'Feature',story:'Story'};
 const TYPE_COLOR = {ppu:'#1f4080',theme:'#6e40c9',epic:'#1a5fcb',feature:'#1a6335',story:'#a26800'};
 const TYPE_ICON  = {ppu:'🏢',theme:'🎯',epic:'⚡',feature:'📝',story:'📖'};
-const PROD_COLOR = {WSRA:'#ff7b72',DPQT:'#79c0ff',RCHKM:'#56d364',MARI:'#bc8cff'};
-const PROD_BG    = {WSRA:'#3d1a1a',DPQT:'#1a2744',RCHKM:'#1a3a1e',MARI:'#2d1f5e'};
+const PROD_COLOR = {WSRA:'#ff7b72',DPQT:'#79c0ff',RCHKM:'#56d364',MARI:'#bc8cff',KMP:'#39d0d8'};
+const PROD_BG    = {WSRA:'#3d1a1a',DPQT:'#1a2744',RCHKM:'#1a3a1e',MARI:'#2d1f5e',KMP:'#1a3a3d'};
 
-function getProduct(t){const m=t.match(/\[(WSRA|DPQT|RCHKM|MARI)/);return m?m[1]:null}
+function getProduct(t){const m=t.match(/\[(WSRA|DPQT|RCHKM|MARI|KMP)/);return m?m[1]:null}
 
 const ppu={t:'Knowledge Management Team 2026',c:[
   {t:'[WSRA-0.0] Waltham Statistical Research Assistant – MVP',c:[
@@ -187,6 +188,12 @@ const ppu={t:'Knowledge Management Team 2026',c:[
   {t:'[MARI-1.0] MARI Ontology – Enterprise Release',c:[
     {t:'Ontology Development'},{t:'Knowledge Graph'},{t:'Semantic Search'},
     {t:'Governance'},{t:'Engineering Platform'},{t:'AI Enablement'},
+  ]},
+  {t:'[KMP-2026] Knowledge Management Platform',c:[
+    {t:'Shared AI Libraries',c:['Authentication Utilities','Logging Framework','Document Processing Framework','Metadata Processing','Vector Store Utilities','Prompt & Agent Utilities','Shared Python Package','Common Project Templates']},
+    {t:'Shared Platform Services',c:['Agent Framework','Configuration Management','Secrets Management','Storage Abstractions','Session Management','Infrastructure Monitoring','Shared Deployment Components']},
+    {t:'Developer Experience',c:['Documentation','Testing Framework','CI/CD Templates','Sample Applications','Coding Standards','Repository Standards','Development Tooling']},
+    {t:'Upskilling',c:['AI & LLM Training','Azure & Databricks Training','Communities of Practice','Knowledge Sharing Sessions','Conferences & Events','Certifications','Innovation & Hackathons']},
   ]},
 ]};
 
