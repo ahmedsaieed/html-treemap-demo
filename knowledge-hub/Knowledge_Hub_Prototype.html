@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Prototype</title>
+<style>
+body{font-family:Segoe UI,Arial;background:#f7f8fa;margin:0}header{background:#172b4d;color:#fff;padding:14px 20px;font-size:22px}
+.container{max-width:1100px;margin:20px auto;background:#fff;border:1px solid #ddd;border-radius:8px}
+.toolbar{padding:10px;border-bottom:1px solid #eee;display:flex;gap:8px}input{flex:1;padding:8px}button{padding:8px}
+.tree{padding:16px}.node{margin-left:18px}.row{padding:2px 0}.children{display:none}.toggle{border:none;background:none;cursor:pointer;width:22px}.label:hover{background:#eee}
+</style></head><body><header>📚 Petcare Data & Analytics – Draft Confluence Layout</header>
+<div class='container'><div class='toolbar'><input id='search' placeholder='Search'><button onclick='all(true)'>Expand All</button><button onclick='all(false)'>Collapse All</button></div><div id='tree' class='tree'></div></div>
+<script>
+const data=[
+{t:"01 Products ~ What do we provide?",c:[
+{t:"GDP Finance",c:["Overview","Stakeholders","Business Objectives","Requirements & KPIs","Data Sources","Reports","Technical Documentation","Roadmap"]},
+{t:"Digital Pulse",c:["Overview","Users","Dashboards","Roadmap"]},
+{t:"Flywheel",c:["Overview","Roadmap"]},
+{t:"PO360",c:["Overview","Roadmap"]},
+{t:"Shopper Insights",c:["Overview","Roadmap"]},
+{t:"Segmentation",c:["Overview","Roadmap"]},
+{t:"MVH Pricing",c:["Overview","Roadmap"]},
+{t:"GCD Report",c:["Overview","Roadmap"]},
+{t:"Waltham Statistical Research Assistant",c:["Overview","Architecture","Roadmap"]},
+]},
+{t:"02 Traversals/Foundations ~ What do we build on?",c:[
+{t:"Data Sources",c:["SAP","Snowflake","ServiceNow","CDP"]},
+{t:"Engineering",c:["Coding Standards","CI/CD","Templates"]},
+{t:"BI Foundations",c:["Power BI Standards","Semantic Models"]},
+{t:"Data Science",c:["Reusable Models"]},
+{t:"MLOps",c:["Deployment","Monitoring"]},
+{t:"Data Architecture",c:["Reference Architectures"]},
+{t:"Standards & Templates",c:["Product Template","ADR","Meeting Notes"]}
+]},
+{t:"03 Teams ~ Who owns what?",c:[
+{t:"Knowledge Management",c:["Mission","Members","Products","Backlog","Onboarding"]},
+{t:"Strategic Decision Enablement",c:["Mission","Members","Products","Backlog","Onboarding"]},
+{t:"Data Hosting",c:["Mission","Members","Products","Backlog","Onboarding"]},
+{t:"Platform Engineering",c:["Mission","Members","Products","Backlog","Onboarding"]},
+]},
+{t:"04 WoW ~ How do we work?",c:[
+{t:"Playbook (Sharepoint)",c:["AI Design Authority","Responsible AI","Architecture Reviews"]},
+{t:"Governance",c:["AI Design Authority","Responsible AI","Architecture Reviews"]},
+{t:"Scrum",c:["Sprint Planning","Review","Retrospective"]},
+{t:"Templates",c:["Product Page","ADR","Meeting Notes"]},
+{t:"Glossary",c:["Business","Technical"]},
+{t:"Access Requests",c:["Databricks","Snowflake"]},
+{t:"Release Process",c:["Checklist","Approvals"]}
+]},
+{t:"05 Evolution ~ What projects are underway?",c:[
+{t:"Confluence Redesign",c:["Vision","Timeline","Progress"]},
+{t:"D&A Reporting Dashboard ↔ Azure DevOps",c:["Architecture","Progress"]},
+{t:"AI Adoption",c:["Use Cases","Roadmap"]}
+]},
+{t:"06 Archive ~ What has been retired?",c:[
+{t:"Deprecated Products",c:["Legacy Reports"]},
+{t:"Legacy Documentation",c:["Historical Decisions"]}
+]}
+];
+function make(n,d){let w=document.createElement('div');w.className='node';let r=document.createElement('div');r.className='row';let has=typeof n==='object'&&n.c;let b=document.createElement('button');b.className='toggle';b.textContent=has?'▶':'';let l=document.createElement('span');l.className='label';l.textContent=(d<2?'📁 ':'📄 ')+(typeof n==='string'?n:n.t);r.append(b,l);w.append(r);if(has){let c=document.createElement('div');c.className='children';n.c.forEach(x=>c.append(make(x,d+1)));w.append(c);b.onclick=()=>{let o=c.style.display==='block';c.style.display=o?'none':'block';b.textContent=o?'▶':'▼';}}return w;}
+data.forEach(x=>tree.append(make(x,0)));
+function all(e){document.querySelectorAll('.children').forEach(c=>c.style.display=e?'block':'none');document.querySelectorAll('.toggle').forEach(t=>{if(t.textContent!=='')t.textContent=e?'▼':'▶';});}
+search.oninput=e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.node').forEach(n=>n.style.display='');if(!q)return;document.querySelectorAll('.label').forEach(l=>{if(!l.textContent.toLowerCase().includes(q))l.parentElement.parentElement.style.display='none';});};
+</script></body></html>
