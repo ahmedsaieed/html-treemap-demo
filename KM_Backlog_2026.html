@@ -5,60 +5,62 @@
 <title>KM Portfolio Backlog 2026</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f4f5f7;color:#172b4d;font-size:14px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;font-size:14px}
 
-header{background:linear-gradient(135deg,#0052cc,#0747a6);color:#fff;padding:18px 28px}
+header{background:linear-gradient(135deg,#161b22,#1c2638);color:#e6edf3;padding:18px 28px;border-bottom:1px solid #30363d}
 header h1{font-size:21px;font-weight:700}
-header p{font-size:12px;opacity:.75;margin-top:4px}
+header p{font-size:12px;color:#8b949e;margin-top:4px}
 
-.stats{background:#fff;border-bottom:1px solid #dfe1e6;padding:10px 28px;display:flex;gap:20px;flex-wrap:wrap}
-.stat{display:flex;align-items:center;gap:6px;font-size:13px;color:#5e6c84}
+.stats{background:#161b22;border-bottom:1px solid #30363d;padding:10px 28px;display:flex;gap:20px;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:6px;font-size:13px;color:#8b949e}
 .chip{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;color:#fff}
 
-.toolbar{background:#fff;padding:10px 28px;display:flex;gap:8px;align-items:center;border-bottom:1px solid #dfe1e6;position:sticky;top:0;z-index:10;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.toolbar input{flex:1;padding:7px 12px;border:2px solid #dfe1e6;border-radius:3px;font-size:13px;outline:none;transition:border-color .15s}
-.toolbar input:focus{border-color:#4c9aff}
-.toolbar button{padding:7px 14px;border:1px solid #dfe1e6;border-radius:3px;background:#fff;cursor:pointer;font-size:13px;color:#42526e;white-space:nowrap}
-.toolbar button:hover{background:#f4f5f7}
+.toolbar{background:#161b22;padding:10px 28px;display:flex;gap:8px;align-items:center;border-bottom:1px solid #30363d;position:sticky;top:0;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.toolbar input{flex:1;padding:7px 12px;border:1px solid #30363d;border-radius:6px;font-size:13px;outline:none;background:#0d1117;color:#e6edf3;transition:border-color .15s}
+.toolbar input:focus{border-color:#388bfd}
+.toolbar input::placeholder{color:#484f58}
+.toolbar button{padding:7px 14px;border:1px solid #30363d;border-radius:6px;background:#21262d;cursor:pointer;font-size:13px;color:#c9d1d9;white-space:nowrap;transition:background .1s,border-color .1s}
+.toolbar button:hover{background:#30363d;border-color:#8b949e}
 
 .tree-wrap{max-width:1100px;margin:20px auto 40px;padding:0 16px}
 
-.row{display:flex;align-items:center;padding:4px 6px;border-radius:3px;cursor:default;user-select:none}
-.row:hover{background:rgba(9,30,66,.05)}
+.row{display:flex;align-items:center;padding:4px 6px;border-radius:4px;cursor:default;user-select:none}
+.row:hover{background:rgba(255,255,255,.05)}
 
-.toggle{border:none;background:none;cursor:pointer;width:20px;height:20px;font-size:9px;color:#6b778c;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:2px}
-.toggle:hover{background:rgba(9,30,66,.1);color:#172b4d}
+.toggle{border:none;background:none;cursor:pointer;width:20px;height:20px;font-size:9px;color:#484f58;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:2px}
+.toggle:hover{background:rgba(255,255,255,.1);color:#e6edf3}
 
 .icon{margin-right:5px;flex-shrink:0;font-size:13px}
 .label{flex:1;line-height:1.5}
-.type-tag{font-size:10px;font-weight:700;padding:1px 5px;border-radius:2px;color:#fff;text-transform:uppercase;letter-spacing:.4px;flex-shrink:0;margin-left:8px}
-.prod-tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:2px;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0;margin-left:4px}
-.count{font-size:11px;color:#6b778c;margin-left:5px;flex-shrink:0}
+.type-tag{font-size:10px;font-weight:700;padding:1px 5px;border-radius:2px;color:#fff;text-transform:uppercase;letter-spacing:.4px;flex-shrink:0;margin-left:8px;opacity:.9}
+.prod-tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0;margin-left:4px}
+.count{font-size:11px;color:#484f58;margin-left:5px;flex-shrink:0}
 .children{display:none}
 
-/* Depth styles */
-.d0>.row{background:#deebff;border:1px solid #4c9aff;border-radius:5px;margin-bottom:8px}
-.d0>.row .label{font-weight:700;font-size:15px;color:#0747a6}
+/* Depth styles – dark */
+.d0>.row{background:#1c2742;border:1px solid #1f4080;border-radius:6px;margin-bottom:8px}
+.d0>.row .label{font-weight:700;font-size:15px;color:#79c0ff}
 
-.d1>.row{margin:3px 0;padding-left:14px;border-left:3px solid #ccc}
-.d1>.row .label{font-weight:600}
+.d1>.row{margin:3px 0;padding-left:14px;border-left:3px solid #30363d}
+.d1>.row .label{font-weight:600;color:#e6edf3}
 
-.d2>.row{padding-left:32px;margin:2px 0 2px 3px;border-left:2px solid #b3d4ff}
-.d2>.row .label{font-weight:500;color:#0052cc}
+.d2>.row{padding-left:32px;margin:2px 0 2px 3px;border-left:2px solid #1f3a6e}
+.d2>.row .label{font-weight:500;color:#79c0ff}
 
-.d3>.row{padding-left:48px;margin:1px 0 1px 3px;border-left:2px solid #abf5d1}
-.d3>.row .label{color:#006644}
+.d3>.row{padding-left:48px;margin:1px 0 1px 3px;border-left:2px solid #1a4231}
+.d3>.row .label{color:#56d364}
 
-.d4>.row{padding-left:64px;margin:1px 0 1px 3px;border-left:1px dashed #ffd28f}
-.d4>.row .label{color:#974f0c}
+.d4>.row{padding-left:64px;margin:1px 0 1px 3px;border-left:1px dashed #3d2b00}
+.d4>.row .label{color:#e3b341}
 
-/* Product accent colors on themes */
-.prod-wsra>.row{border-left-color:#bf2600}
-.prod-dpqt>.row{border-left-color:#0052cc}
-.prod-rchkm>.row{border-left-color:#00875a}
-.prod-mari>.row{border-left-color:#6554c0}
+/* Product accent colours on theme rows */
+.prod-wsra>.row{border-left-color:#da3633}
+.prod-dpqt>.row{border-left-color:#388bfd}
+.prod-rchkm>.row{border-left-color:#3fb950}
+.prod-mari>.row{border-left-color:#8957e5}
 
-.match>.row{background:#fff0b3!important}
+/* Search highlight */
+.match>.row{background:#271d00!important;outline:1px solid #e3b341}
 </style>
 </head>
 <body>
@@ -81,10 +83,10 @@ header p{font-size:12px;opacity:.75;margin-top:4px}
 <script>
 const DEPTH_TYPE = ['ppu','theme','epic','feature','story'];
 const TYPE_LABEL = {ppu:'PPU',theme:'Theme',epic:'Epic',feature:'Feature',story:'Story'};
-const TYPE_COLOR = {ppu:'#0052cc',theme:'#6554c0',epic:'#0065ff',feature:'#00875a',story:'#ff8b00'};
+const TYPE_COLOR = {ppu:'#1f4080',theme:'#6e40c9',epic:'#1a5fcb',feature:'#1a6335',story:'#a26800'};
 const TYPE_ICON  = {ppu:'🏢',theme:'🎯',epic:'⚡',feature:'📝',story:'📖'};
-const PROD_COLOR = {WSRA:'#bf2600',DPQT:'#0052cc',RCHKM:'#00875a',MARI:'#6554c0'};
-const PROD_BG    = {WSRA:'#ffebe6',DPQT:'#deebff',RCHKM:'#e3fcef',MARI:'#eae6ff'};
+const PROD_COLOR = {WSRA:'#ff7b72',DPQT:'#79c0ff',RCHKM:'#56d364',MARI:'#bc8cff'};
+const PROD_BG    = {WSRA:'#3d1a1a',DPQT:'#1a2744',RCHKM:'#1a3a1e',MARI:'#2d1f5e'};
 
 function getProduct(t){const m=t.match(/\[(WSRA|DPQT|RCHKM|MARI)/);return m?m[1]:null}
 
@@ -136,7 +138,7 @@ const ppu={t:'Knowledge Management Team 2026',c:[
     {t:'Research Discovery'},{t:'Best Practices Guidance'},{t:'Code Assistance'},
     {t:'AI Critic'},{t:'User Experience'},{t:'Engineering Platform'},{t:'AI Operations'},
   ]},
-  {t:'[DPQT-0.0] Data Product Discovery – POC',c:[
+  {t:'[DPQT-0.0] Data Product Query Tool – POC',c:[
     {t:'Documentation Discovery',c:['Documentation Search','Access Guidance','Product Knowledge','Data Lineage']},
     {t:'Data Query',c:['Table Discovery','Summary Metrics','Natural Language Query']},
     {t:'Metadata & Lineage',c:['Metadata Discovery','Lineage Visualisation']},
@@ -145,32 +147,32 @@ const ppu={t:'Knowledge Management Team 2026',c:[
     {t:'Governance & Security',c:['Authentication','Read-only Access','Logging & Audit']},
     {t:'AI Operations',c:['Evaluation Framework']},
   ]},
-  {t:'[DPQT-0.1] Enterprise Knowledge Assistant',c:[
+  {t:'[DPQT-0.1] Data Product Query Tool – Enterprise Knowledge Assistant',c:[
     {t:'Documentation Discovery'},{t:'Data Query'},{t:'Metadata & Lineage'},
     {t:'Operational Support'},{t:'User Experience'},{t:'Engineering Platform'},
     {t:'Governance & Security'},{t:'AI Operations'},
   ]},
-  {t:'[DPQT-1.0] Data Product Discovery – Production Release',c:[
+  {t:'[DPQT-1.0] Data Product Query Tool – Production Release',c:[
     {t:'Documentation Discovery'},{t:'Data Query'},{t:'Metadata & Lineage'},
     {t:'Operational Support'},{t:'User Experience'},{t:'Engineering Platform'},
     {t:'Governance & Security'},{t:'AI Operations'},
   ]},
-  {t:'[RCHKM-0.0] Research & Historic KM – Discovery',c:[
+  {t:'[RCHKM-0.0] [Full Name TBD] – Discovery',c:[
     {t:'Business Discovery',c:['Business Requirements','Use Case Definition']},
     {t:'Knowledge Sources',c:['Indexing & File Exploration','Sample File EDA','Supported Document Formats']},
     {t:'User Experience',c:['Discovery Prototype']},
     {t:'Engineering Platform',c:['Initial Knowledge Pipeline']},
     {t:'AI Operations',c:['Evaluation Framework']},
   ]},
-  {t:'[RCHKM-0.1] Historic Knowledge Assistant',c:[
+  {t:'[RCHKM-0.1] [Full Name TBD] – Historic Knowledge Assistant',c:[
     {t:'Knowledge Discovery'},{t:'Knowledge Retrieval'},{t:'Document Intelligence'},
     {t:'User Experience'},{t:'Engineering Platform'},{t:'AI Operations'},
   ]},
-  {t:'[RCHKM-1.0] Historic KM – Production Release',c:[
+  {t:'[RCHKM-1.0] [Full Name TBD] – Production Release',c:[
     {t:'Knowledge Discovery'},{t:'Knowledge Retrieval'},{t:'Document Intelligence'},
     {t:'User Experience'},{t:'Engineering Platform'},{t:'AI Operations'},
   ]},
-  {t:'[MARI-0.0] Ontology Discovery',c:[
+  {t:'[MARI-0.0] [Full Name TBD] – Ontology Discovery',c:[
     {t:'Use Case Discovery',c:['White Paper','Stakeholder Discovery']},
     {t:'Ontology Design',c:['Domain Model','Taxonomy']},
     {t:'Knowledge Modelling',c:['Core Concepts','Relationships']},
@@ -178,17 +180,17 @@ const ppu={t:'Knowledge Management Team 2026',c:[
     {t:'Engineering Platform',c:['Ontology Repository']},
     {t:'AI Enablement',c:['Semantic Foundation']},
   ]},
-  {t:'[MARI-0.1] Enterprise Ontology',c:[
+  {t:'[MARI-0.1] [Full Name TBD] – Enterprise Ontology',c:[
     {t:'Ontology Development'},{t:'Knowledge Graph'},{t:'Semantic Search'},
     {t:'Governance'},{t:'Engineering Platform'},{t:'AI Enablement'},
   ]},
-  {t:'[MARI-1.0] Ontology – Enterprise Release',c:[
+  {t:'[MARI-1.0] [Full Name TBD] – Enterprise Release',c:[
     {t:'Ontology Development'},{t:'Knowledge Graph'},{t:'Semantic Search'},
     {t:'Governance'},{t:'Engineering Platform'},{t:'AI Enablement'},
   ]},
 ]};
 
-// Count by type
+// Stats
 const counts={theme:0,epic:0,feature:0};
 function countAll(node,depth){
   if(depth===1)counts.theme++;
@@ -199,17 +201,24 @@ function countAll(node,depth){
 countAll(ppu,0);
 
 const statsEl=document.getElementById('stats');
-[['Theme','#6554c0',counts.theme],['Epic','#0065ff',counts.epic],['Feature','#00875a',counts.feature]].forEach(([label,color,n])=>{
+[['Theme','#6e40c9',counts.theme],['Epic','#1a5fcb',counts.epic],['Feature','#1a6335',counts.feature]].forEach(([label,color,n])=>{
   const d=document.createElement('div');d.className='stat';
   d.innerHTML=`<span class="chip" style="background:${color}">${label}</span>${n}`;
   statsEl.append(d);
 });
 
-function make(n,depth){
+function make(n, depth, themeCode){
   const node=typeof n==='string'?{t:n}:n;
   const type=DEPTH_TYPE[Math.min(depth,DEPTH_TYPE.length-1)];
   const has=node.c&&node.c.length>0;
   const prod=depth===1?getProduct(node.t):null;
+
+  // Extract this node's code if it's a theme, pass down to epics
+  const myCode=depth===1?(node.t.match(/\[([^\]]+)\]/)||[])[1]:null;
+  const codeForChildren=depth===1?myCode:null;
+
+  // Prepend parent theme code to epic titles
+  const displayTitle=(depth===2&&themeCode)?`[${themeCode}] ${node.t}`:node.t;
 
   const div=document.createElement('div');
   div.className=`node d${depth}${prod?' prod-'+prod.toLowerCase():''}`;
@@ -221,7 +230,7 @@ function make(n,depth){
 
   const ico=document.createElement('span');ico.className='icon';ico.textContent=TYPE_ICON[type]||'•';
 
-  const lbl=document.createElement('span');lbl.className='label';lbl.textContent=node.t;
+  const lbl=document.createElement('span');lbl.className='label';lbl.textContent=displayTitle;
 
   row.append(tog,ico,lbl);
 
@@ -243,7 +252,7 @@ function make(n,depth){
 
   if(has){
     const ch=document.createElement('div');ch.className='children';
-    node.c.forEach(c=>ch.append(make(c,depth+1)));
+    node.c.forEach(c=>ch.append(make(c,depth+1,codeForChildren)));
     div.append(ch);
     tog.onclick=()=>{const o=ch.style.display==='block';ch.style.display=o?'none':'block';tog.textContent=o?'▶':'▼';};
   }
@@ -252,10 +261,9 @@ function make(n,depth){
 }
 
 const treeEl=document.getElementById('tree');
-const ppuEl=make(ppu,0);
+const ppuEl=make(ppu,0,null);
 treeEl.append(ppuEl);
 
-// Auto-expand PPU level
 const ppuCh=ppuEl.querySelector('.children');
 const ppuTog=ppuEl.querySelector('.toggle');
 if(ppuCh){ppuCh.style.display='block';ppuTog.textContent='▼';}
@@ -276,7 +284,6 @@ document.getElementById('search').oninput=function(){
     return;
   }
 
-  // Expand all, hide all nodes, then reveal matches + ancestors
   document.querySelectorAll('.children').forEach(c=>c.style.display='block');
   document.querySelectorAll('.toggle').forEach(t=>{if(t.textContent)t.textContent='▼';});
   document.querySelectorAll('.node').forEach(n=>n.style.display='none');
