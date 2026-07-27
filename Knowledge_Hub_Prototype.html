@@ -5,7 +5,7 @@ body{font-family:Segoe UI,Arial;background:#f7f8fa;margin:0}header{background:#1
 .toolbar{padding:10px;border-bottom:1px solid #eee;display:flex;gap:8px}input{flex:1;padding:8px}button{padding:8px}
 .tree{padding:16px}.node{margin-left:18px}.row{padding:2px 0}.children{display:none}.toggle{border:none;background:none;cursor:pointer;width:22px}.label:hover{background:#eee}
 </style></head><body><header>📚 Petcare Data & Analytics – Draft Confluence Layout</header>
-<div class='container'><div class='toolbar'><input id='search' placeholder='Search'><button onclick='all(true)'>Expand All</button><button onclick='all(false)'>Collapse All</button></div><div id='tree' class='tree'></div></div>
+<div class='container'><div class='toolbar'><input id='search' placeholder='Search'><button onclick='toggleAll(true)'>Expand All</button><button onclick='toggleAll(false)'>Collapse All</button></div><div id='tree' class='tree'></div></div>
 <script>
 const data=[
 {t:"01 Products ~ What do we provide?",c:[
@@ -55,6 +55,6 @@ const data=[
 ];
 function make(n,d){let w=document.createElement('div');w.className='node';let r=document.createElement('div');r.className='row';let has=typeof n==='object'&&n.c;let b=document.createElement('button');b.className='toggle';b.textContent=has?'▶':'';let l=document.createElement('span');l.className='label';l.textContent=(d<2?'📁 ':'📄 ')+(typeof n==='string'?n:n.t);r.append(b,l);w.append(r);if(has){let c=document.createElement('div');c.className='children';n.c.forEach(x=>c.append(make(x,d+1)));w.append(c);b.onclick=()=>{let o=c.style.display==='block';c.style.display=o?'none':'block';b.textContent=o?'▶':'▼';}}return w;}
 data.forEach(x=>tree.append(make(x,0)));
-function all(e){document.querySelectorAll('.children').forEach(c=>c.style.display=e?'block':'none');document.querySelectorAll('.toggle').forEach(t=>{if(t.textContent!=='')t.textContent=e?'▼':'▶';});}
+function toggleAll(e){document.querySelectorAll('.children').forEach(c=>c.style.display=e?'block':'none');document.querySelectorAll('.toggle').forEach(t=>{if(t.textContent!=='')t.textContent=e?'▼':'▶';});}
 search.oninput=e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.node').forEach(n=>n.style.display='');if(!q)return;document.querySelectorAll('.label').forEach(l=>{if(!l.textContent.toLowerCase().includes(q))l.parentElement.parentElement.style.display='none';});};
 </script></body></html>
